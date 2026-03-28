@@ -42,13 +42,13 @@ Example (see `src/rest/controllers/v1.controller.ts`):
 
 ```typescript
 import { zodToOpenAPI } from 'nestjs-zod';
-import { ClinicianSearchParamsSchema } from '../../services/example/types.js';
+import { SearchRequestSchema } from '../../services/example/types.js';
 
 @Post('/search')
 @HttpCode(200)
 @ApiOperation({ summary: 'Perform a search' })
-@ApiBody({ schema: zodToOpenAPI(ClinicianSearchParamsSchema) })
-async search(@Body() request: ClinicianSearchParams): Promise<ClinicianChoices> {
+@ApiBody({ schema: zodToOpenAPI(SearchRequestSchema) })
+async search(@Body() request: SearchRequest): Promise<SearchResults> {
   return this.exampleService.search(request);
 }
 ```
@@ -73,42 +73,42 @@ import { z } from 'zod';
 import { zodToOpenAPI } from 'nestjs-zod';
 // import { BadRequestError } from '../../lib/errors.js';
 
-const ClinicianSearchQuerySchema = z.object({
+const ResourceSearchQuerySchema = z.object({
   name: z.string().min(1).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(25),
   includeInactive: z.coerce.boolean().default(false),
 });
 
-@Get('/v1/clinicians')
-@ApiOperation({ summary: 'List clinicians' })
+@Get('/v1/resources')
+@ApiOperation({ summary: 'List resources' })
 @ApiQuery({
   name: 'name',
   required: false,
-  description: 'Filter by clinician name (substring match)',
-  schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.name),
+  description: 'Filter by resource name (substring match)',
+  schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.name),
 })
 @ApiQuery({
   name: 'page',
   required: false,
   description: 'Page number (1-based, default 1)',
-  schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.page),
+  schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.page),
 })
 @ApiQuery({
   name: 'pageSize',
   required: false,
   description: 'Items per page (min 1, max 100; default 25)',
-  schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.pageSize),
+  schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.pageSize),
 })
 @ApiQuery({
   name: 'includeInactive',
   required: false,
-  description: 'Whether to include inactive clinicians (default false)',
-  schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.includeInactive),
+  description: 'Whether to include inactive resources (default false)',
+  schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.includeInactive),
 })
-@ApiResponse({ status: 200, description: 'Paginated list of clinicians' })
-async listClinicians(@Query() rawQuery: Record<string, unknown>) {
-  const parsed = ClinicianSearchQuerySchema.safeParse(rawQuery);
+@ApiResponse({ status: 200, description: 'Paginated list of resources' })
+async listResources(@Query() rawQuery: Record<string, unknown>) {
+  const parsed = ResourceSearchQuerySchema.safeParse(rawQuery);
   if (!parsed.success) {
     // throw new BadRequestError('Invalid query parameters');
   }
@@ -129,22 +129,22 @@ If you prefer automatic validation/coercion (no manual parsing), convert your Zo
 import { createZodDto, zodToOpenAPI } from 'nestjs-zod';
 import { z } from 'zod';
 
-const ClinicianSearchQuerySchema = z.object({
+const ResourceSearchQuerySchema = z.object({
   name: z.string().min(1).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(25),
   includeInactive: z.coerce.boolean().default(false),
 });
 
-class ClinicianSearchQueryDto extends createZodDto(ClinicianSearchQuerySchema) {}
+class ResourceSearchQueryDto extends createZodDto(ResourceSearchQuerySchema) {}
 
-@Get('/v1/clinicians')
-@ApiOperation({ summary: 'List clinicians' })
-@ApiQuery({ name: 'name', required: false, schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.name) })
-@ApiQuery({ name: 'page', required: false, schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.page) })
-@ApiQuery({ name: 'pageSize', required: false, schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.pageSize) })
-@ApiQuery({ name: 'includeInactive', required: false, schema: zodToOpenAPI(ClinicianSearchQuerySchema.shape.includeInactive) })
-async listClinicians(@Query() query: ClinicianSearchQueryDto) {
+@Get('/v1/resources')
+@ApiOperation({ summary: 'List resources' })
+@ApiQuery({ name: 'name', required: false, schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.name) })
+@ApiQuery({ name: 'page', required: false, schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.page) })
+@ApiQuery({ name: 'pageSize', required: false, schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.pageSize) })
+@ApiQuery({ name: 'includeInactive', required: false, schema: zodToOpenAPI(ResourceSearchQuerySchema.shape.includeInactive) })
+async listResources(@Query() query: ResourceSearchQueryDto) {
   // `query` is already validated and coerced per the schema
   // return this.exampleService.search(query);
 }
@@ -164,34 +164,34 @@ import { ApiOperation, ApiParam } from '@nestjs/swagger';
 import { z } from 'zod';
 import { zodToOpenAPI, createZodDto } from 'nestjs-zod';
 
-const ClinicianIdParamsSchema = z.object({
+const ResourceIdParamsSchema = z.object({
   id: z.string().uuid(),
 });
 
 // Manual validation example
-@Get('/v1/clinicians/:id')
-@ApiOperation({ summary: 'Get clinician by ID' })
+@Get('/v1/resources/:id')
+@ApiOperation({ summary: 'Get resource by ID' })
 @ApiParam({
   name: 'id',
-  description: 'Clinician ID (UUID)',
-  schema: zodToOpenAPI(ClinicianIdParamsSchema.shape.id),
+  description: 'Resource ID (UUID)',
+  schema: zodToOpenAPI(ResourceIdParamsSchema.shape.id),
 })
-async getClinicianManual(@Param('id') id: string) {
-  const parsed = ClinicianIdParamsSchema.safeParse({ id });
+async getResourceManual(@Param('id') id: string) {
+  const parsed = ResourceIdParamsSchema.safeParse({ id });
   if (!parsed.success) {
     // throw new BadRequestError('Invalid path parameter');
   }
-  const { id: clinicianId } = parsed.success ? parsed.data : { id };
-  // return this.exampleService.getById(clinicianId);
+  const { id: resourceId } = parsed.success ? parsed.data : { id };
+  // return this.exampleService.getById(resourceId);
 }
 
 // Zod DTO + Param binding example
-class ClinicianIdParamsDto extends createZodDto(ClinicianIdParamsSchema) {}
+class ResourceIdParamsDto extends createZodDto(ResourceIdParamsSchema) {}
 
-@Get('/v1/clinicians/:id')
-@ApiOperation({ summary: 'Get clinician by ID' })
-@ApiParam({ name: 'id', schema: zodToOpenAPI(ClinicianIdParamsSchema.shape.id) })
-async getClinician(@Param() params: ClinicianIdParamsDto) {
+@Get('/v1/resources/:id')
+@ApiOperation({ summary: 'Get resource by ID' })
+@ApiParam({ name: 'id', schema: zodToOpenAPI(ResourceIdParamsSchema.shape.id) })
+async getResource(@Param() params: ResourceIdParamsDto) {
   const { id } = params; // already validated as UUID
   // return this.exampleService.getById(id);
 }

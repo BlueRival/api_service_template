@@ -12,9 +12,9 @@ import { GlobalExceptionFilter } from '../filters/http-exception.filter.js';
 import { zodToOpenAPI } from 'nestjs-zod';
 import { ExampleService } from '../../services/example/service.js';
 import {
-  ClinicianSearchParams,
-  ClinicianSearchParamsSchema,
-  ClinicianChoices,
+  SearchRequest,
+  SearchRequestSchema,
+  SearchResults,
 } from '../../services/example/types.js';
 
 @ApiTags('v1')
@@ -29,15 +29,13 @@ export class V1Controller {
   @HttpCode(200)
   @ApiOperation({ summary: 'Perform a secure search' })
   @ApiBody({
-    schema: zodToOpenAPI(ClinicianSearchParamsSchema),
+    schema: zodToOpenAPI(SearchRequestSchema),
   })
   @ApiResponse({
     status: 200,
-    description: 'A list of clinician choices matching the search criteria.',
+    description: 'A list of search results matching the search criteria.',
   })
-  async searchSecure(
-    @Body() request: ClinicianSearchParams,
-  ): Promise<ClinicianChoices> {
+  async searchSecure(@Body() request: SearchRequest): Promise<SearchResults> {
     return this.exampleService.search(request);
   }
 
@@ -45,15 +43,13 @@ export class V1Controller {
   @HttpCode(200)
   @ApiOperation({ summary: 'Perform a search' })
   @ApiBody({
-    schema: zodToOpenAPI(ClinicianSearchParamsSchema),
+    schema: zodToOpenAPI(SearchRequestSchema),
   })
   @ApiResponse({
     status: 200,
-    description: 'A list of clinician choices matching the search criteria.',
+    description: 'A list of search results matching the search criteria.',
   })
-  async search(
-    @Body() request: ClinicianSearchParams,
-  ): Promise<ClinicianChoices> {
+  async search(@Body() request: SearchRequest): Promise<SearchResults> {
     return this.exampleService.search(request);
   }
 }

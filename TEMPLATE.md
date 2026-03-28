@@ -56,7 +56,7 @@ the .git directory for the template, and connect the directory to the git repo f
     * It is possible other files may need to have content renamed.
     * Search for `api-service-template` throughout sub-directories and replace with `my-new-service`.
     * Search for `API Service Template` throughout sub-directories and replace with `My New Service`.
-    * Search for any other variations of naming format and replace them as well and rename them accordingingly.
+    * Search for any other variations of naming format and replace them as well and rename them accordingly.
 
 **4. Make your initial commit**
 
@@ -94,7 +94,7 @@ it later.
 
     * Delete this `TEMPLATE.md` file. Good bye cruel world!
 
-**8. Make your finaly setup commit**
+**8. Make your final setup commit**
 
    ```bash
    git add .
@@ -105,7 +105,7 @@ it later.
 
     The new service is not ready to be built out. None of the changes have been pushed to the remote repo yet. 
 
-    If you used AI to setup the template, make sure to review everything manually before pushin to the remote.
+    If you used AI to setup the template, make sure to review everything manually before pushing to the remote.
 
     Once you are satisfied with the template setup, push the changes to the remote repo.
 
@@ -133,13 +133,13 @@ not.
    ```text
    This is a checkout of an API service template.
    
-   I need you to follow the manual instrstuctions in TEMPLATE.md to finish setting up this service.
+   I need you to follow the manual instructions in TEMPLATE.md to finish setting up this service.
    
    I already followed step 1 in 'Manual Setup Instructions', and cloned the template repo into the current directory.
    
    Please follow the rest of the steps in 'Manual Setup Instructions' starting with number 2.
    
-   If you find anything in the instructions that is not aligning, please prompt me to provider clarity instead of making
+   If you find anything in the instructions that is not aligning, please prompt me to provide clarity instead of making
    a risky assumption.
    
    The name of the new service is 'my-new-service'.

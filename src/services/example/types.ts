@@ -1,18 +1,18 @@
 import { z } from 'zod';
 
-export const ClinicianSearchParamsSchema = z.object({
+export const SearchRequestSchema = z.object({
   id: z.string().optional(),
   name: z.string().optional(),
 });
-export type ClinicianSearchParams = z.infer<typeof ClinicianSearchParamsSchema>;
+export type SearchRequest = z.infer<typeof SearchRequestSchema>;
 
-export const ClinicianChoiceSchema = z.object({
+export const SearchResultSchema = z.object({
   id: z.string(),
   name: z.string(),
 });
-export type ClinicianChoice = z.infer<typeof ClinicianChoiceSchema>;
+export type SearchResult = z.infer<typeof SearchResultSchema>;
 
-export const ClinicianChoicesSchema = z.object({
-  choices: z.array(ClinicianChoiceSchema),
+export const SearchResultsSchema = z.object({
+  choices: z.array(SearchResultSchema),
 });
-export type ClinicianChoices = z.infer<typeof ClinicianChoicesSchema>;
+export type SearchResults = z.infer<typeof SearchResultsSchema>;

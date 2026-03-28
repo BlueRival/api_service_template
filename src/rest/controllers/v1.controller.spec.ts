@@ -2,17 +2,14 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import type { V1Controller as V1ControllerType } from './v1.controller.js';
 import type { ExampleService as ExampleServiceType } from '../../services/example/service.js';
 import { mockLogger } from '../../../test/utils/setup.js';
-import {
-  ClinicianChoices,
-  ClinicianSearchParams,
-} from '../../services/example/types.js';
+import { SearchResults, SearchRequest } from '../../services/example/types.js';
 import { BadRequestError } from '../../lib/errors.js';
 
 // Mock the ExampleService
 vi.mock('../../services/example/service.js', () => {
   return {
     ExampleService: class MockExampleService {
-      search(params: ClinicianSearchParams): Promise<ClinicianChoices> {
+      search(params: SearchRequest): Promise<SearchResults> {
         // Mock implementation that validates at least one param is required
         if (Object.keys(params).length < 1) {
           throw new BadRequestError(
@@ -68,7 +65,7 @@ describe('V1Controller', () => {
   describe('search', () => {
     it('should return the correct search results', async () => {
       // Prepare test parameters
-      const searchParams: ClinicianSearchParams = {
+      const searchParams: SearchRequest = {
         name: 'John',
       };
 
@@ -76,8 +73,7 @@ describe('V1Controller', () => {
       const searchSpy = vi.spyOn(exampleService, 'search');
 
       // Call the search endpoint
-      const response: ClinicianChoices =
-        await v1Controller.search(searchParams);
+      const response: SearchResults = await v1Controller.search(searchParams);
 
       // Check that the exampleService.search method was called with the correct parameters
       expect(searchSpy).toHaveBeenCalledWith(searchParams);
@@ -90,7 +86,7 @@ describe('V1Controller', () => {
 
     it('should throw an error when no search parameters are provided', async () => {
       // Prepare empty search parameters
-      const searchParams: ClinicianSearchParams = {};
+      const searchParams: SearchRequest = {};
 
       // Call the search endpoint and expect it to throw
       await expect(v1Controller.search(searchParams)).rejects.toThrow(
@@ -102,7 +98,7 @@ describe('V1Controller', () => {
   describe('searchSecure', () => {
     it('should return the correct search results from secured endpoint', async () => {
       // Prepare test parameters
-      const searchParams: ClinicianSearchParams = {
+      const searchParams: SearchRequest = {
         id: 'abc',
       };
 
@@ -110,7 +106,7 @@ describe('V1Controller', () => {
       const searchSpy = vi.spyOn(exampleService, 'search');
 
       // Call the searchSecure endpoint
-      const response: ClinicianChoices =
+      const response: SearchResults =
         await v1Controller.searchSecure(searchParams);
 
       // Check that the exampleService.search method was called with the correct parameters
@@ -124,7 +120,7 @@ describe('V1Controller', () => {
 
     it('should throw an error when no search parameters are provided to secure endpoint', async () => {
       // Prepare empty search parameters
-      const searchParams: ClinicianSearchParams = {};
+      const searchParams: SearchRequest = {};
 
       // Call the searchSecure endpoint and expect it to throw
       await expect(v1Controller.searchSecure(searchParams)).rejects.toThrow(

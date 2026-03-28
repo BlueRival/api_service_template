@@ -3,7 +3,6 @@
   "version": "0.0.1",
   "description": "A baseline template for API services.",
   "author": "",
-  "private": true,
   "license": "Proprietary",
   "type": "module",
   "main": "dist/run.js",

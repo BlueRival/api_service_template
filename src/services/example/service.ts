@@ -1,15 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { SystemLogger } from '../../lib/utils/system.logger.js';
 import {
-  ClinicianSearchParams,
-  ClinicianChoices,
-  ClinicianChoice,
-  ClinicianSearchParamsSchema,
+  SearchRequest,
+  SearchResults,
+  SearchResult,
+  SearchRequestSchema,
 } from './types.js';
 import { ConfigService } from '../../config/services/config.service.js';
 import { BadRequestError } from '../../lib/errors.js';
 
-const FAKE_DATA: ClinicianChoice[] = [
+const FAKE_DATA: SearchResult[] = [
   {
     id: 'abc',
     name: 'John Smith',
@@ -28,8 +28,8 @@ export class ExampleService {
     this.logger.setContext('mealsService');
   }
 
-  async search(params: ClinicianSearchParams): Promise<ClinicianChoices> {
-    const parsed = ClinicianSearchParamsSchema.safeParse(params);
+  async search(params: SearchRequest): Promise<SearchResults> {
+    const parsed = SearchRequestSchema.safeParse(params);
     if (!parsed.success) {
       throw new BadRequestError('Invalid search parameters');
     }

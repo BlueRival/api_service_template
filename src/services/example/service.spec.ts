@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import type { ExampleService as ExampleServiceType } from './service.js';
-import { ClinicianSearchParams } from './types.js';
+import { SearchRequest } from './types.js';
 import { BadRequestError } from '../../lib/errors.js';
 import { loadService } from '../../../test/utils/loader.js';
 import { mockLogger } from '../../../test/utils/setup.js';
@@ -31,7 +31,7 @@ describe('ExampleService', () => {
   describe('search', () => {
     it('should throw BadRequestError when parameter types are invalid', async () => {
       // Invalid types for schema: id should be string
-      const params = { id: 123 } as unknown as ClinicianSearchParams;
+      const params = { id: 123 } as unknown as SearchRequest;
 
       await expect(exampleService.search(params)).rejects.toThrow(
         BadRequestError,
@@ -43,7 +43,7 @@ describe('ExampleService', () => {
 
     it('should throw BadRequestError when no parameters are provided', async () => {
       // Empty search parameters
-      const params: ClinicianSearchParams = {};
+      const params: SearchRequest = {};
 
       // Expect the search to throw a BadRequestError
       await expect(exampleService.search(params)).rejects.toThrow(
@@ -56,7 +56,7 @@ describe('ExampleService', () => {
 
     it('should filter by id correctly', async () => {
       // Search by ID
-      const params: ClinicianSearchParams = { id: 'abc' };
+      const params: SearchRequest = { id: 'abc' };
 
       const result = await exampleService.search(params);
 
@@ -68,7 +68,7 @@ describe('ExampleService', () => {
 
     it('should filter by name correctly', async () => {
       // Search by name
-      const params: ClinicianSearchParams = { name: 'sal' };
+      const params: SearchRequest = { name: 'sal' };
 
       const result = await exampleService.search(params);
 
@@ -80,7 +80,7 @@ describe('ExampleService', () => {
 
     it('should handle case-insensitive name filtering', async () => {
       // Search with mixed case
-      const params: ClinicianSearchParams = { name: 'JOHN' };
+      const params: SearchRequest = { name: 'JOHN' };
 
       const result = await exampleService.search(params);
 
@@ -92,7 +92,7 @@ describe('ExampleService', () => {
 
     it('should return empty choices when no matches are found', async () => {
       // Search with non-existent name
-      const params: ClinicianSearchParams = { name: 'NonExistentName' };
+      const params: SearchRequest = { name: 'NonExistentName' };
 
       const result = await exampleService.search(params);
 
@@ -102,7 +102,7 @@ describe('ExampleService', () => {
 
     it("should return empty choices when id doesn't match", async () => {
       // Search with non-existent ID
-      const params: ClinicianSearchParams = { id: 'nonexistent' };
+      const params: SearchRequest = { id: 'nonexistent' };
 
       const result = await exampleService.search(params);
 
@@ -112,7 +112,7 @@ describe('ExampleService', () => {
 
     it('should filter by both id and name when both are provided', async () => {
       // Search with both id and name that match the same record
-      const params: ClinicianSearchParams = { id: 'abc', name: 'john' };
+      const params: SearchRequest = { id: 'abc', name: 'john' };
 
       const result = await exampleService.search(params);
 
@@ -124,7 +124,7 @@ describe('ExampleService', () => {
 
     it('should return empty choices when id and name criteria conflict', async () => {
       // Search with id that matches one record but name that matches another
-      const params: ClinicianSearchParams = { id: 'abc', name: 'sally' };
+      const params: SearchRequest = { id: 'abc', name: 'sally' };
 
       const result = await exampleService.search(params);
 
@@ -134,7 +134,7 @@ describe('ExampleService', () => {
 
     it('should return all records when partial name matches all', async () => {
       // Search with partial name that matches multiple records
-      const params: ClinicianSearchParams = { name: 's' };
+      const params: SearchRequest = { name: 's' };
 
       const result = await exampleService.search(params);
 
