@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+
+# Load NVM and add Node to PATH for GUI Git clients
+export NVM_DIR="$HOME/.nvm"
+
+# Source NVM
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
+
+# Determine which Node version to use
+if [ -f .nvmrc ]; then
+  NODE_VERSION=$(cat .nvmrc)
+else
+  # Get the default version from NVM
+  NODE_VERSION=$(nvm version default 2>/dev/null || echo "node")
+fi
+
+# Add the specific Node version bin to PATH
+if [ -d "$NVM_DIR/versions/node/$NODE_VERSION/bin" ]; then
+  export PATH="$NVM_DIR/versions/node/$NODE_VERSION/bin:$PATH"
+elif [ -d "$NVM_DIR/versions/node/v$NODE_VERSION/bin" ]; then
+  export PATH="$NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH"
+else
+  # Try to find any Node installation in NVM
+  NODE_BIN=$(find "$NVM_DIR/versions/node" -name "node" -type f 2>/dev/null | head -n 1)
+  if [ -n "$NODE_BIN" ]; then
+    export PATH="$(dirname "$NODE_BIN"):$PATH"
+  fi
+fi
+
+npx lint-staged

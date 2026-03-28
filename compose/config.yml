@@ -1,0 +1,13 @@
+services:
+  api-service-template:
+    build:
+      context: ..
+      dockerfile: compose/Dockerfile
+    working_dir: /app
+    user: app
+    volumes:
+      - ..:/app
+    ports:
+      - "3000:3000"  # Expose API port for curl/Postman/etc.
+    stdin_open: true  # Keep STDIN open for interactive shell
+    tty: true         # Allocate a TTY for better terminal UX
