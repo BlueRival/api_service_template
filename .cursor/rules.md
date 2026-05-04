@@ -1,3 +1,4 @@
 See .agent/index.md for instructions and context on this project.
 
-This directory can be deleted by a human if the respective agent is not used for this project.
+You may remove this file if you are confident that you, or no one else who will use this project will ever use one of
+the AI agents that use this entry point for agent rules.

@@ -1,24 +1,16 @@
 # AI Agent Ignore List
 
-The following files and directories should be ignored by AI agents to optimize context window usage and prevent indexing
-of non-essential files.
+Agents MUST ignore the contents of the following files and directories. Agents MUST NOT override, expand, or
+carve exceptions into these ignore patterns without explicit user approval.
 
 ## Patterns
-
-### Standard build/dependencies
 
 - `node_modules`
 - `dist`
 - `package-lock.json`
 - `.git`
 - `.DS_Store`
-
-### IDE/Tooling config
-
 - `.idea`
 - `.vscode`
-- `.husky`
-- `.github`
 - `.env`
-- `*.log`
-- `coverage`
+- `compose/var`
